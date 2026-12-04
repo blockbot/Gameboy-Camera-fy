@@ -1,0 +1,412 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: #24232d;
+  background: #e5e1db;
+}
+
+body {
+  margin: 0;
+  padding: clamp(1rem, 5vw, 3rem);
+}
+
+main {
+  margin: auto;
+  max-width: 30rem;
+}
+
+h1 {
+  font-size: clamp(1.35rem, 5vw, 2rem);
+  margin: 0 0 1rem;
+}
+
+.viewfinder {
+  position: relative;
+  max-width: 22rem;
+  margin: 1.25rem auto 0;
+}
+
+.viewfinder img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.viewfinder canvas {
+  position: absolute;
+  /* Match the screen opening in the original 920 × 1861 shell artwork. */
+  top: 30.84%;
+  left: 24.13%;
+  width: 51.41%;
+  height: 23.16%;
+  image-rendering: pixelated;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+button, a {
+  display: inline-block;
+  border: 0;
+  border-radius: 0.6rem;
+  padding: 0.7rem 1rem;
+  background: #70244c;
+  color: white;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+:focus-visible {
+  outline: 3px solid #24232d;
+  outline-offset: 3px;
+}
+
+[hidden] {
+  display: none;
+}
+
+.classic-description {
+  display: none;
+}
+
+.classic {
+  background: #fff;
+  color: #222;
+}
+
+.classic .classic-description {
+  display: block;
+  line-height: 1.5;
+}
+
+.classic .controls > :is(button, a) {
+  border-radius: 0;
+  border-bottom: 0.45rem solid #bbb;
+  background: #eee;
+  color: #222;
+  text-align: center;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+}
+
+@media (min-width: 56rem) {
+  .classic body {
+    padding: 0 1rem;
+  }
+
+  .classic main {
+    display: grid;
+    grid-template-columns: minmax(10rem, 1fr) minmax(0, 57.5rem) minmax(10rem, 1fr);
+    gap: 1rem;
+    max-width: 88rem;
+    align-items: start;
+  }
+
+  .classic .intro {
+    grid-area: 1 / 1;
+    padding-top: 1rem;
+  }
+
+  .classic .viewfinder {
+    grid-area: 1 / 2;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+  }
+
+  .classic .camera-controls {
+    grid-area: 1 / 3;
+    position: sticky;
+    top: 1rem;
+  }
+
+  .classic .camera-controls p {
+    margin-top: 0;
+  }
+
+  .classic .controls {
+    display: grid;
+  }
+}
+
+.gorb-device,
+.gorb-bezel {
+  display: contents;
+}
+
+.gorb-camera,
+.gorb-top,
+.gorb-bezel-label,
+.gorb-deck {
+  display: none;
+}
+
+/* Ultra GorbBoy shell adapted from the Suhnthun game. */
+.gorb {
+  --gorb-shell: #c9c8d0;
+  --gorb-shell-low: #bebdc6;
+  --gorb-well: #b6b5bf;
+  --gorb-bezel: #4a4955;
+  --gorb-ink: #3a3848;
+  --gorb-lavender: #b4a6e2;
+  --gorb-purple: #563c9e;
+  background: #1c1b22;
+  color: #ece7fb;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+}
+
+.gorb body {
+  padding: clamp(1.5rem, 5vw, 3rem) clamp(1.5rem, 8vw, 4rem);
+}
+
+.gorb main {
+  display: flex;
+  flex-direction: column;
+  max-width: 22rem;
+}
+
+.gorb h1 {
+  text-align: center;
+}
+
+.gorb .camera-controls {
+  order: 1;
+}
+
+.gorb .controls > :is(button, a) {
+  background: var(--gorb-lavender);
+  color: #33246e;
+  font-weight: bold;
+}
+
+.gorb :focus-visible {
+  outline-color: var(--gorb-lavender);
+}
+
+.gorb .viewfinder {
+  width: 100%;
+  margin: 0 auto;
+}
+
+.gorb .original-shell {
+  display: none;
+}
+
+.gorb .gorb-camera {
+  display: grid;
+  justify-items: center;
+  width: min(100%, 9rem);
+  margin: 0 auto;
+}
+
+.gorb-lens {
+  position: relative;
+  z-index: 1;
+  width: clamp(4.25rem, 20vw, 5.5rem);
+  aspect-ratio: 1;
+  margin-bottom: -0.75rem;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 46% 46%, #b4a6e2 0 3%, transparent 4%),
+    radial-gradient(circle, #23222c 0 14%, var(--gorb-purple) 15% 19%, #383644 20% 24%,
+      var(--gorb-shell) 25% 65%, var(--gorb-bezel) 66%);
+  box-shadow: 0 2px var(--gorb-ink);
+}
+
+.gorb-cartridge {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 1rem 0.8rem 0.4rem;
+  clip-path: polygon(15% 0, 85% 0, 96% 29%, 100% 100%, 0 100%, 4% 29%);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 5px, #3a384822 5px 7px),
+    var(--gorb-shell-low);
+}
+
+.gorb-cartridge > span {
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 3px;
+  padding: 0.25rem 0.4rem;
+  background: var(--gorb-purple);
+  box-shadow: inset 0 0 0 1px #b4a6e275;
+  color: #ece7fb;
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.gorb-cartridge strong {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+.gorb .gorb-device {
+  display: block;
+  padding: 12px clamp(12px, 4vw, 21px) 18px;
+  border-radius: 12px 12px 40px 12px;
+  background: linear-gradient(var(--gorb-shell) 55%, var(--gorb-shell-low));
+  box-shadow: inset 0 1px #fffa, inset 0 -2px #0002, 0 4px 14px #0008;
+  color: var(--gorb-ink);
+}
+
+.gorb .gorb-top {
+  display: block;
+  margin: 0 6px 6px;
+  border-bottom: 1px solid #0002;
+  color: #6f6d7c;
+  font: 700 7px/10px Arial, sans-serif;
+  letter-spacing: 0.15em;
+}
+
+.gorb .gorb-bezel {
+  display: block;
+  padding: 7px clamp(9px, 3vw, 14px) 14px;
+  border-radius: 8px 8px 22px 8px;
+  background: var(--gorb-bezel);
+  box-shadow: inset 0 1px 3px #0008, 0 1px #fff9;
+}
+
+.gorb .gorb-bezel-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0 8px 4px;
+  color: #cfccdd;
+  font: 700 7px/1 Arial, sans-serif;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+
+.gorb-bezel-label::before,
+.gorb-bezel-label::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  border-top: 1px solid var(--gorb-lavender);
+  border-bottom: 1px solid #7a62c8;
+}
+
+.gorb .viewfinder canvas {
+  position: static;
+  width: 100%;
+  height: auto;
+  background: #9bbc0f;
+  box-shadow: 0 0 0 1px #15141a;
+}
+
+.gorb .gorb-deck {
+  position: relative;
+  display: block;
+  height: 208px;
+}
+
+.gorb-wordmark {
+  padding: 7px 8px 0;
+  font: italic 800 15px/17px Arial, sans-serif;
+}
+
+.gorb-wordmark span {
+  color: var(--gorb-purple);
+  letter-spacing: 0.06em;
+}
+
+.gorb-dpad,
+.gorb-face {
+  position: absolute;
+  top: 28px;
+  width: min(36%, 116px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--gorb-well);
+  box-shadow: inset 0 2px 3px #0003, 0 1px #fff9;
+}
+
+.gorb-dpad {
+  left: 6px;
+  display: grid;
+  place-items: center;
+}
+
+.gorb-dpad::before {
+  content: "";
+  width: 78%;
+  aspect-ratio: 1;
+  background: radial-gradient(circle, #2a2930 12%, #2f2e36 13%);
+  clip-path: polygon(33% 0, 67% 0, 67% 33%, 100% 33%, 100% 67%, 67% 67%, 67% 100%, 33% 100%, 33% 67%, 0 67%, 0 33%, 33% 33%);
+}
+
+.gorb-face {
+  right: 6px;
+}
+
+.gorb-face b {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 35%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--gorb-lavender);
+  color: #33246e;
+  box-shadow: inset 0 1px #fff7, 0 3px #8775c4;
+}
+
+.gorb-face b:nth-child(1) { top: 4%; left: 32.5%; }
+.gorb-face b:nth-child(2) { top: 32.5%; left: 4%; }
+.gorb-face b:nth-child(3) { top: 32.5%; right: 4%; }
+.gorb-face b:nth-child(4) { bottom: 4%; left: 32.5%; }
+
+.gorb-face b:nth-child(n+3) {
+  background: var(--gorb-purple);
+  color: #ece7fb;
+  box-shadow: inset 0 1px #fff4, 0 3px #34226e;
+}
+
+.gorb-pills {
+  position: absolute;
+  top: 151px;
+  left: 50%;
+  display: flex;
+  gap: 10px;
+  transform: translateX(-50%) rotate(-18deg);
+  color: #686674;
+  font: 700 7px/1.6 Arial, sans-serif;
+  letter-spacing: 0.1em;
+}
+
+.gorb-pills span::before {
+  content: "";
+  display: block;
+  width: 29px;
+  height: 8px;
+  border-radius: 5px;
+  background: #8f8c9b;
+  box-shadow: 0 2px #686674;
+}
+
+.gorb-speaker {
+  position: absolute;
+  bottom: 2px;
+  right: 12px;
+  width: 30px;
+  height: 15px;
+  transform: rotate(-34deg);
+  background: repeating-linear-gradient(90deg, #777482 0 2px, transparent 2px 6px);
+}
